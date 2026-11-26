@@ -6,7 +6,7 @@ layout(location = 2) in vec4 inTex0;
 layout(location = 3) in vec4 inTex1;
 layout(location = 4) in float inFog;
 layout(location = 5) in float inEyeDepth;
-layout(location = 6) in vec3 inEyePosition;
+//layout(location = 6) in vec3 inEyePosition;
 
 layout(location = 0) out vec4 outColor;
 
@@ -224,7 +224,7 @@ void main()
     // distance from the eye, not the depth along the view, so that a point
     // fades the same however the view turns.
     if (distanceFade.z != 0.0) {
-        float f = smoothstep(distanceFade.x, distanceFade.y, length(inEyePosition));
+        float f = smoothstep(distanceFade.x, distanceFade.y, length(0.0));
         if (f > 0.0)
             current.rgb = mix(current.rgb, texelFetch(backdrop, ivec2(gl_FragCoord.xy), 0).rgb, f);
     }
